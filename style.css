@@ -54,7 +54,7 @@ img { display: block; max-width: 100%; }
 /* ---------- Intro ---------- */
 .intro { display: none; position: fixed; inset: 0; z-index: 20; background: var(--bg); padding: 10px var(--pad); }
 body.view-intro .intro { display: grid; grid-template-columns: 1fr 1fr; }
-body.view-intro .bar, body.view-intro #overview, body.view-intro .hero, body.view-intro #index { display: none; }
+body.view-intro #overview, body.view-intro .hero, body.view-intro #index { display: none; }
 .intro::before, .intro::after { content: ""; position: absolute; left: var(--pad); right: var(--pad); border-top: 1px solid var(--rule); }
 .intro::before { top: 10px; } .intro::after { bottom: 10px; }
 .intro .pane { position: relative; }
@@ -70,6 +70,10 @@ body.view-intro .bar, body.view-intro #overview, body.view-intro .hero, body.vie
 .intro-cap .ctr { color: var(--muted); }
 .intro-next { position: absolute; inset: 0; z-index: 1; background: none; border: 0; padding: 0; cursor: e-resize; }
 .intro-nav, .intro-cap { pointer-events: none; } .intro-nav a { pointer-events: auto; }
+/* Same top bar on every page: the intro sits below it. */
+.intro-nav { display: none; }
+.intro { padding-top: 34px; }
+.intro::before { top: 34px; }
 
 /* ---------- Overview ---------- */
 #overview { position: relative; display: grid; grid-template-columns: minmax(220px, 27%) 1fr minmax(120px, 16%); column-gap: 24px; padding: 0 var(--pad) 40vh; }
@@ -143,7 +147,7 @@ body.view-intro .foot { display: none; }
   body.view-intro .intro { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .intro .pane.left { border-right: 0; display: contents; }
   .intro .pane.right { display: none; }
-  .intro .slot { top: 150px; bottom: 60px; }
+  .intro .slot { top: 40px; bottom: 60px; }
   #slot-1 { display: none; }
   .intro .slot { left: var(--pad); right: var(--pad); }
   .intro .slot img { max-height: 100%; }

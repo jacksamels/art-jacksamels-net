@@ -182,16 +182,11 @@
   const cur = $("#cursor");
   if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
     root.classList.add("has-cursor");
-    let x = -100, y = -100, cx = -100, cy = -100;
     document.addEventListener("mousemove", (e) => {
-      x = e.clientX; y = e.clientY; cur.classList.remove("hide");
+      cur.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+      cur.classList.remove("hide");
     });
     document.addEventListener("mouseleave", () => cur.classList.add("hide"));
-    (function loop() {
-      cx += (x - cx) * 0.35; cy += (y - cy) * 0.35;
-      cur.style.transform = `translate(${cx}px, ${cy}px)`;
-      requestAnimationFrame(loop);
-    })();
   }
 
   /* ---------- Navigation ---------- */
@@ -200,7 +195,7 @@
     document.documentElement.classList.toggle("snap", v === "overview");
     document.body.classList.toggle("view-index", v === "index");
     $("#nav-index").classList.toggle("on", v === "index");
-    $("#nav-overview").classList.toggle("on", v !== "index");
+    $("#nav-overview").classList.toggle("on", v === "overview");
     const h = v === "index" ? "#index" : v === "overview" ? "#work" : "";
     if (location.hash !== h) history.replaceState(null, "", h || location.pathname);
     updateStack();
