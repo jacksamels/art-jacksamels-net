@@ -113,7 +113,7 @@ body.view-index #overview, body.view-index .hero { display: none; }
 /* ---------- About ---------- */
 #about { position: fixed; inset: 0; z-index: 25; background: var(--bg); overflow: auto; display: none; padding: 110px var(--pad) 60px; }
 body.about-open #about { display: block; }
-.about-top { display: grid; grid-template-columns: 1fr 1fr 40px; gap: 32px; align-items: start; }
+.about-top { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
 .about-top .bio { font-size: clamp(18px, 1.9vw, 26px); line-height: 1.22; margin: 0; max-width: 34ch; }
 .about-top .contact { font-size: clamp(18px, 1.9vw, 26px); line-height: 1.22; padding-left: 14%; }
 .about-top .contact a, .about-top .contact div { display: block; }
