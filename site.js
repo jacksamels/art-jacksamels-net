@@ -126,9 +126,72 @@
     grid.appendChild(head);
     c.images.forEach((im, i) => {
       const t = el("div", "tile");
-      t.innerHTML = `<div class="num caps">${k + 1}.${i + 1}</div><a class="box" data-img="${c.slug}-${im.f}"><img loading="lazy" decoding="async" src="${src(c, im, true)}" alt="${c.title}, ${i + 1}"></a>`;
+      t.innerHTML = `<div class="num caps">${k + 1}.${i + 1}</div><a class="box" data-img="${c.slug}-${im.f}" draggable="false"><img draggable="false" loading="eager" decoding="async" src="${src(c, im, true)}" alt="${c.title}, ${i + 1}"></a>`;
       grid.appendChild(t);
     });
+  });
+
+  /* ---------- TEST: scattered Index, like scraps on a table ---------- */
+  const scraps = [...grid.querySelectorAll(".tile:not(.text)")];
+  let scattered = true, z = 1;
+  function deal() {
+    scraps.forEach((t) => {
+      t._fx = Math.random(); t._fy = Math.random();
+      t._r = (Math.random() - 0.5) * 24; t._s = 0.6 + Math.random() * 0.3;
+      t._dx = 0; t._dy = 0;
+      t.style.zIndex = Math.floor(Math.random() * scraps.length);
+    });
+    z = scraps.length + 1;
+  }
+  function tableH() { return Math.round(window.innerHeight * (matchMedia("(max-width: 760px)").matches ? 1.3 : 1.5)); }
+  function layoutScraps() {
+    if (!scattered) { grid.style.height = ""; scraps.forEach((t) => { t.style.transform = ""; }); return; }
+    grid.style.height = "";
+    const gw = grid.clientWidth, th = tableH();
+    const base = scraps.map((t) => [t.offsetLeft, t.offsetTop, t.offsetWidth, t.offsetHeight]);
+    grid.style.height = th + "px";
+    scraps.forEach((t, i) => {
+      const [bx, by, w, h] = base[i];
+      const x = t._fx * (gw - w * t._s) - w * (1 - t._s) / 2 + t._dx;
+      const y = t._fy * (th - h * t._s) - h * (1 - t._s) / 2 + t._dy;
+      t.style.transform = `translate(${x - bx}px, ${y - by}px) rotate(${t._r}deg) scale(${t._s})`;
+    });
+  }
+  function setScatter(on, reshuffle) {
+    scattered = on;
+    if (on && reshuffle) deal();
+    grid.classList.toggle("scatter", on);
+    $("#idx-scatter").classList.toggle("on", on);
+    $("#idx-sort").classList.toggle("on", !on);
+    layoutScraps();
+  }
+  deal();
+  $("#idx-scatter").addEventListener("click", () => setScatter(true, scattered));
+  $("#idx-sort").addEventListener("click", () => setScatter(false));
+  window.addEventListener("resize", () => { if (document.body.classList.contains("view-index")) layoutScraps(); });
+
+  // Drag a scrap; a short press still opens the piece.
+  let drag = null;
+  grid.addEventListener("pointerdown", (e) => {
+    const t = e.target.closest(".tile:not(.text)");
+    if (!scattered || !t || e.button !== 0) return;
+    drag = { t, x: e.clientX, y: e.clientY, dx: t._dx, dy: t._dy, moved: false };
+    t.style.zIndex = ++z;
+    t.classList.add("dragging");
+    e.preventDefault();
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const mx = e.clientX - drag.x, my = e.clientY - drag.y;
+    if (Math.abs(mx) + Math.abs(my) > 4) drag.moved = true;
+    drag.t._dx = drag.dx + mx; drag.t._dy = drag.dy + my;
+    if (drag.moved) layoutScraps();
+  });
+  window.addEventListener("pointerup", () => {
+    if (!drag) return;
+    drag.t.classList.remove("dragging");
+    const moved = drag.moved; drag = null;
+    if (moved) grid.addEventListener("click", (ev) => { ev.stopPropagation(); ev.preventDefault(); }, { capture: true, once: true });
   });
 
   /* ---------- About ---------- */
@@ -184,6 +247,7 @@
     const h = v === "index" ? "#index" : v === "overview" ? "#work" : "";
     if (location.hash !== h) history.replaceState(null, "", h || location.pathname);
     updateStack();
+    if (v === "index") requestAnimationFrame(layoutScraps);
   }
   function closeAbout() { document.body.classList.remove("about-open"); $("#nav-about").classList.remove("on"); }
   function scrollToEl(node) {
