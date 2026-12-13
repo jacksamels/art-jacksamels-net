@@ -46,6 +46,7 @@
     const nxt = pool[(step + 1) % pool.length]; new Image().src = src(nxt.c, nxt.im);
   }
   $("#intro-name").textContent = S.name;
+  $("#foot-left").textContent = `${S.name} © ${new Date().getFullYear()} All Rights Reserved`;
   $("#intro-mark").textContent = S.subtitle || "";
   $("#intro-next").addEventListener("click", () => showIntro(step + 1));
   if (pool.length) showIntro(0);

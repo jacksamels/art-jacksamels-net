@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A portfolio website of hand-cut paper collage, organised into fourteen numbered collections. Visitors scroll a long overview of large images with pinned collection titles, switch to a dense numbered index grid, or open an about panel. Warm off-white gallery layout with small serif captions and a bold sans name, similar to a design gallery or museum catalogue site.">
 <meta name="description" content="Hand-cut paper collage by Jack Samels.">
 <link rel="preload" href="fonts/ivory-regular-400.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<script>try{if(localStorage.getItem("theme")!=="light")document.documentElement.classList.add("dark")}catch(e){document.documentElement.classList.add("dark")}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -62,6 +62,8 @@
     <figure id="about-fig2"></figure>
   </div>
 </section>
+
+<footer class="foot"><span id="foot-left"></span><a href="https://www.instagram.com/jack_samels/" target="_blank" rel="noopener">Instagram</a></footer>
 
 <div class="cursor hide" id="cursor" aria-hidden="true"></div>
 

@@ -1,7 +1,4 @@
 @font-face { font-family: "Ivory"; src: url(fonts/ivory-regular-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Newsreader"; src: url(fonts/newsreader-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Newsreader"; src: url(fonts/newsreader-latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Archivo"; src: url(fonts/archivo-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 
 :root {
   --bg: #fffcf8;
@@ -14,7 +11,7 @@
   --pad: 12px;
   --small: 12px;
   --serif: "Ivory", Georgia, Times, serif;
-  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 html.dark { --bg: #171717; --ink: #ededed; --muted: #808080; --rule: #5c5c5c; --ph: #222; }
 * { box-sizing: border-box; }
@@ -35,7 +32,7 @@ img { display: block; max-width: 100%; }
 .hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
 .hero img { width: 100%; height: 100%; object-fit: cover; }
 .hero .mark { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
-.hero h1 { margin: 0; font-family: var(--sans); font-weight: 700; font-size: clamp(34px, 4.6vw, 64px); letter-spacing: .04em; text-transform: uppercase; line-height: 1; }
+.hero h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.6vw, 64px); letter-spacing: .04em; text-transform: uppercase; line-height: 1; }
 .hero .sub { margin-top: 14px; }
 .hero.light h1, .hero.light .sub { color: #fff; }
 
@@ -63,7 +60,7 @@ body.view-intro .bar, body.view-intro #overview, body.view-intro .hero, body.vie
 .intro-nav { position: relative; z-index: 2; padding-top: 14px; display: flex; flex-direction: column; font-size: 14px; line-height: 16px; letter-spacing: -0.28px; }
 .intro-nav a { cursor: pointer; width: max-content; }
 .intro-nav a:hover { text-decoration: underline; text-underline-offset: 2px; }
-.intro-name { font-family: var(--sans); font-weight: 700; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 18px; }
+.intro-name { font-size: 12px; line-height: 14px; letter-spacing: 0.48px; text-transform: uppercase; margin-bottom: 18px; }
 .intro-mark { position: relative; z-index: 2; text-align: center; padding-top: 14px; font-size: var(--small); line-height: var(--line); letter-spacing: 0.48px; text-transform: uppercase; }
 .intro-cap { position: absolute; left: 0; bottom: 22px; z-index: 2; display: flex; gap: 3.5em; font-size: var(--small); letter-spacing: 0.48px; text-transform: uppercase; line-height: var(--line); }
 .intro-cap .ctr { color: var(--muted); }
@@ -80,7 +77,7 @@ body.view-intro .bar, body.view-intro #overview, body.view-intro .hero, body.vie
 .o-title .works { margin-top: 2px; }
 .o-title .work { display: flex; gap: 1.2em; cursor: pointer; color: var(--muted); transition: color .15s; }
 .o-title .work.on, .o-title .work:hover { color: var(--ink); }
-.o-title .dims { margin: 10px 0 0 3.2em; font-size: 12px; line-height: 14px; letter-spacing: 0.48px; text-transform: uppercase; visibility: hidden; }
+.o-title .dims { margin: 10px 0 0 38.4px; font-size: 14px; line-height: 16px; letter-spacing: -0.28px; text-transform: none; visibility: hidden; }
 .o-title .dims.on { visibility: visible; }
 .o-title .desc .count { display: block; margin: 12px 0 0 3.2em; font-size: 12px; line-height: 14px; letter-spacing: 0.48px; text-transform: uppercase; }
 .o-title .desc .count span { display: block; }
@@ -111,7 +108,7 @@ body.about-open #about { display: block; }
 .about-top .bio { font-size: clamp(18px, 1.9vw, 26px); line-height: 1.22; margin: 0; max-width: 34ch; }
 .about-top .contact { font-size: clamp(18px, 1.9vw, 26px); line-height: 1.22; padding-left: 14%; }
 .about-top .contact a, .about-top .contact div { display: block; }
-.about-top .vert { writing-mode: vertical-rl; font-family: var(--sans); font-weight: 700; font-size: 26px; letter-spacing: .06em; text-transform: uppercase; justify-self: end; }
+.about-top .vert { writing-mode: vertical-rl; font-family: var(--serif); font-weight: 400; font-size: 26px; letter-spacing: .06em; text-transform: uppercase; justify-self: end; }
 .about-bottom { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 24px; margin-top: 70px; align-items: end; }
 .about-bottom .list { font-size: 12px; line-height: 14px; letter-spacing: 0.48px; text-transform: uppercase; }
 .about-bottom figure { margin: 0; }
@@ -122,6 +119,11 @@ body.about-open #about { display: block; }
 .lb.on { display: flex; }
 .lb img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .lb .cap { position: fixed; left: var(--pad); bottom: 10px; }
+
+/* ---------- Footer (small sans) ---------- */
+.foot { display: flex; justify-content: space-between; gap: 16px; padding: 18px var(--pad) 14px; font-family: var(--sans); font-weight: 500; font-size: 10px; line-height: 12px; letter-spacing: normal; text-transform: none; }
+body.view-intro .foot { display: none; }
+.foot a:hover { text-decoration: underline; text-underline-offset: 2px; }
 
 /* ---------- Mobile ---------- */
 @media (max-width: 760px) {
