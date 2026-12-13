@@ -145,8 +145,8 @@
   const root = document.documentElement;
   function paintToggles() {
     document.querySelectorAll(".theme-toggle").forEach((t) => {
-      t.textContent = root.classList.contains("dark") ? "Light" : "Dark";
-      t.setAttribute("aria-label", root.classList.contains("dark") ? "Switch to light mode" : "Switch to dark mode");
+      t.setAttribute("aria-checked", root.classList.contains("dark") ? "true" : "false");
+      t.setAttribute("aria-label", "Dark mode");
     });
   }
   function toggleTheme() {
@@ -156,7 +156,6 @@
   }
   document.querySelectorAll(".theme-toggle").forEach((t) => {
     t.addEventListener("click", toggleTheme);
-    t.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleTheme(); } });
   });
   paintToggles();
 

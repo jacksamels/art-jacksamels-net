@@ -37,7 +37,12 @@ img { display: block; max-width: 100%; }
 .hero.light h1, .hero.light .sub { color: #fff; }
 
 /* ---------- Theme toggle + cursor ---------- */
-.theme-toggle { cursor: pointer; }
+.theme-toggle { position: relative; width: 26px; height: 14px; padding: 0; border: 1px solid var(--ink); border-radius: 7px; background: transparent; cursor: pointer; vertical-align: middle; }
+.theme-toggle .knob { position: absolute; top: 2px; left: 2px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); transition: transform .2s; }
+.theme-toggle[aria-checked="true"] .knob { transform: translateX(12px); }
+.theme-toggle:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+.bar .right { align-items: center; }
+.intro-nav .theme-toggle { margin-top: 8px; pointer-events: auto; }
 .bar .right { display: flex; gap: 1.6em; }
 @media (hover: hover) and (pointer: fine) {
   html.has-cursor, html.has-cursor * { cursor: none !important; }
