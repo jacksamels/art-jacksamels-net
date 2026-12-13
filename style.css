@@ -42,6 +42,11 @@ img { display: block; max-width: 100%; }
 .o-medium { grid-column: 3; text-align: right; }
 .o-title .name { display: flex; gap: 1.2em; }
 .o-title .desc { margin-top: 6px; max-width: 30ch; font-size: 13px; line-height: 1.32; transition: opacity .2s; }
+.o-title .works { margin-top: 2px; }
+.o-title .work { display: flex; gap: 1.2em; cursor: pointer; color: var(--muted); transition: color .15s; }
+.o-title .work.on, .o-title .work:hover { color: var(--ink); }
+.o-title .dims { margin: 10px 0 0 3.2em; font-size: 12px; visibility: hidden; }
+.o-title .dims.on { visibility: visible; }
 .o-title .desc .count { display: block; margin: 12px 0 0 3.2em; font-size: 12px; }
 .o-title .desc .count span { display: block; }
 .o-title.past .desc { opacity: 0; pointer-events: none; height: 0; overflow: hidden; margin: 0; }
@@ -56,7 +61,8 @@ img { display: block; max-width: 100%; }
 body.view-index #index { display: block; }
 body.view-index #overview, body.view-index .hero { display: none; }
 .grid { display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 10px; row-gap: 26px; }
-.tile .num { margin-bottom: 4px; }
+.tile .num { margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .num .t { margin-left: .6em; }
 .tile .box { aspect-ratio: 1 / 1.22; background: #f1ece6; overflow: hidden; position: relative; }
 .tile .box img { width: 100%; height: 100%; object-fit: cover; transition: opacity .25s; }
 .tile.text .box { background: transparent; display: flex; flex-direction: column; justify-content: space-between; padding: 8px 0 2px; }

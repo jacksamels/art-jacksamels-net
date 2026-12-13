@@ -10,6 +10,20 @@
   $("#hero-name").textContent = S.name;
   $("#hero-sub").textContent = S.subtitle;
 
+  const W = S.works || {};
+  const work = (c, im) => W[`${c.slug}/${im.f}`];
+  const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  // Titled pieces in a collection, listed like a catalogue: NAME (YEAR), then
+  // the size of whichever piece is in view.
+  function worksList(c) {
+    const items = c.images.filter((im) => work(c, im));
+    if (!items.length) return "";
+    return `<div class="works">` + items.map((im) => {
+      const w = work(c, im);
+      return `<a class="work caps" data-img="${c.slug}-${im.f}" data-work="${c.slug}-${im.f}"><span>${esc(w.title)}</span>${w.year ? `<span>(${esc(w.year)})</span>` : ""}</a>`;
+    }).join("") + `</div><div class="dims"><div>Dimensions</div><div class="dims-val"></div></div>`;
+  }
+
   /* ---------- Overview ---------- */
   const ov = $("#overview");
   const titles = [], blocks = [];
@@ -23,12 +37,13 @@
     t.innerHTML =
       `<a class="name" data-jump="${k}"><span>${c.title}</span>${d.year ? `<span>(${d.year})</span>` : ""}</a>` +
       `<div class="desc">${d.text ? `<div>${d.text}</div>` : ""}` +
+      worksList(c) +
       `<span class="count"><span>Works</span><span>${c.images.length} pieces</span></span></div>`;
 
     const m = el("div", "o-medium caps");
     m.style.gridRow = `${k + 1} / ${n + 1}`;
     m.style.top = top;
-    m.textContent = S.medium;
+    m.textContent = S.medium || "";
 
     const b = el("div", "o-images");
     b.style.gridRow = `${k + 1}`;
@@ -39,7 +54,7 @@
       img.decoding = "async";
       img.width = im.w; img.height = im.h;
       img.src = src(c, im);
-      img.alt = `${c.title}, ${i + 1}`;
+      img.alt = work(c, im) ? `${work(c, im).title}, ${c.title}` : `${c.title}, ${i + 1}`;
       img.id = `${c.slug}-${im.f}`;
       b.appendChild(img);
     });
@@ -55,6 +70,23 @@
     let cur = -1;
     blocks.forEach((b, k) => { if (b.getBoundingClientRect().top < mid) cur = k; });
     titles.forEach((t, k) => t.classList.toggle("past", k < cur));
+    // Highlight the titled piece nearest the middle of the screen.
+    if (cur < 0) return;
+    const c = C[cur], t = titles[cur];
+    let best = null, bd = Infinity;
+    blocks[cur].querySelectorAll("img").forEach((img) => {
+      const r = img.getBoundingClientRect(), dd = Math.abs((r.top + r.bottom) / 2 - mid);
+      if (dd < bd) { bd = dd; best = img; }
+    });
+    const id = best && best.id;
+    const w = id && W[id.replace(`${c.slug}-`, `${c.slug}/`)];
+    t.querySelectorAll(".work").forEach((a) => a.classList.toggle("on", a.dataset.work === id));
+    const dims = t.querySelector(".dims");
+    if (dims) {
+      const show = !!(w && w.size);
+      dims.classList.toggle("on", show);
+      dims.querySelector(".dims-val").textContent = show ? w.size : "";
+    }
   }
   window.addEventListener("scroll", updateStack, { passive: true });
   window.addEventListener("resize", updateStack);
@@ -66,11 +98,12 @@
     const head = el("div", "tile text");
     head.innerHTML =
       `<div class="num caps">${k + 1}.0</div>` +
-      `<a class="box caps" data-jump="${k}"><div><p>${c.title}</p>${d.year ? `<p>(${d.year})</p>` : ""}<p>${c.images.length} pieces</p></div><div>${S.medium}</div></a>`;
+      `<a class="box caps" data-jump="${k}"><div><p>${c.title}</p>${d.year ? `<p>(${d.year})</p>` : ""}<p>${c.images.length} pieces</p></div><div>${S.medium || ""}</div></a>`;
     grid.appendChild(head);
     c.images.forEach((im, i) => {
       const t = el("div", "tile");
-      t.innerHTML = `<div class="num caps">${k + 1}.${i + 1}</div><a class="box" data-img="${c.slug}-${im.f}"><img loading="lazy" decoding="async" src="${src(c, im, true)}" alt="${c.title}, ${i + 1}"></a>`;
+      const w = work(c, im);
+      t.innerHTML = `<div class="num caps">${k + 1}.${i + 1}${w ? ` <span class="t">${esc(w.title)}</span>` : ""}</div><a class="box" data-img="${c.slug}-${im.f}"><img loading="lazy" decoding="async" src="${src(c, im, true)}" alt="${c.title}, ${i + 1}"></a>`;
       grid.appendChild(t);
     });
   });
