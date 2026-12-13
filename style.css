@@ -1,3 +1,4 @@
+@font-face { font-family: "Ivory"; src: url(fonts/ivory-regular-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Newsreader"; src: url(fonts/newsreader-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Newsreader"; src: url(fonts/newsreader-latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "Archivo"; src: url(fonts/archivo-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
@@ -6,19 +7,19 @@
   --bg: #fffcf8;
   --ink: #231f20;
   --muted: #8a8480;
-  --line: 15px;          /* height of one stacked title line */
+  --line: 14px;          /* height of one stacked title line */
   --top: 34px;           /* where the title stack starts */
   --pad: 12px;
-  --small: 10.5px;
-  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --small: 12px;
+  --serif: "Ivory", Georgia, Times, serif;
   --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: auto; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--serif); font-size: 15px; line-height: 1.32; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--serif); font-size: 14px; line-height: 16px; letter-spacing: -0.28px; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
-.caps { font-size: var(--small); letter-spacing: .06em; text-transform: uppercase; line-height: var(--line); }
+.caps { font-size: var(--small); letter-spacing: 0.48px; text-transform: uppercase; line-height: var(--line); }
 
 /* ---------- Top bar ---------- */
 .bar { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; justify-content: space-between; padding: 8px var(--pad); pointer-events: none; }
@@ -45,12 +46,12 @@ body.view-intro .bar, body.view-intro #overview, body.view-intro .hero, body.vie
 .intro .pane.left { border-right: 1px solid var(--ink); }
 .intro .slot { position: absolute; inset: 0; pointer-events: none; }
 .intro .slot img { position: absolute; max-height: 68%; object-fit: contain; width: auto; }
-.intro-nav { position: relative; z-index: 2; padding-top: 14px; display: flex; flex-direction: column; font-size: 15px; line-height: 1.15; }
+.intro-nav { position: relative; z-index: 2; padding-top: 14px; display: flex; flex-direction: column; font-size: 14px; line-height: 16px; letter-spacing: -0.28px; }
 .intro-nav a { cursor: pointer; width: max-content; }
 .intro-nav a:hover { text-decoration: underline; text-underline-offset: 2px; }
 .intro-name { font-family: var(--sans); font-weight: 700; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 18px; }
-.intro-mark { position: relative; z-index: 2; text-align: center; padding-top: 14px; font-size: var(--small); letter-spacing: .06em; text-transform: uppercase; }
-.intro-cap { position: absolute; left: 0; bottom: 22px; z-index: 2; display: flex; gap: 3.5em; font-size: var(--small); letter-spacing: .06em; text-transform: uppercase; line-height: 1.3; }
+.intro-mark { position: relative; z-index: 2; text-align: center; padding-top: 14px; font-size: var(--small); line-height: var(--line); letter-spacing: 0.48px; text-transform: uppercase; }
+.intro-cap { position: absolute; left: 0; bottom: 22px; z-index: 2; display: flex; gap: 3.5em; font-size: var(--small); letter-spacing: 0.48px; text-transform: uppercase; line-height: var(--line); }
 .intro-cap .ctr { color: var(--muted); }
 .intro-next { position: absolute; inset: 0; z-index: 1; background: none; border: 0; padding: 0; cursor: e-resize; }
 .intro-nav, .intro-cap { pointer-events: none; } .intro-nav a { pointer-events: auto; }
@@ -61,13 +62,13 @@ body.view-intro .bar, body.view-intro #overview, body.view-intro .hero, body.vie
 .o-title { grid-column: 1; padding-top: 0; }
 .o-medium { grid-column: 3; text-align: right; }
 .o-title .name { display: flex; gap: 1.2em; }
-.o-title .desc { margin-top: 6px; max-width: 30ch; font-size: 13px; line-height: 1.32; transition: opacity .2s; }
+.o-title .desc { margin-top: 6px; max-width: 30ch; font-size: 14px; line-height: 16px; text-transform: none; letter-spacing: -0.28px; transition: opacity .2s; }
 .o-title .works { margin-top: 2px; }
 .o-title .work { display: flex; gap: 1.2em; cursor: pointer; color: var(--muted); transition: color .15s; }
 .o-title .work.on, .o-title .work:hover { color: var(--ink); }
-.o-title .dims { margin: 10px 0 0 3.2em; font-size: 12px; visibility: hidden; }
+.o-title .dims { margin: 10px 0 0 3.2em; font-size: 12px; line-height: 14px; letter-spacing: 0.48px; text-transform: uppercase; visibility: hidden; }
 .o-title .dims.on { visibility: visible; }
-.o-title .desc .count { display: block; margin: 12px 0 0 3.2em; font-size: 12px; }
+.o-title .desc .count { display: block; margin: 12px 0 0 3.2em; font-size: 12px; line-height: 14px; letter-spacing: 0.48px; text-transform: uppercase; }
 .o-title .desc .count span { display: block; }
 .o-title.past .desc { opacity: 0; pointer-events: none; height: 0; overflow: hidden; margin: 0; }
 .o-images { grid-column: 2; display: flex; flex-direction: column; gap: 14px; padding-top: var(--top); }
@@ -98,9 +99,9 @@ body.about-open #about { display: block; }
 .about-top .contact a, .about-top .contact div { display: block; }
 .about-top .vert { writing-mode: vertical-rl; font-family: var(--sans); font-weight: 700; font-size: 26px; letter-spacing: .06em; text-transform: uppercase; justify-self: end; }
 .about-bottom { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 24px; margin-top: 70px; align-items: end; }
-.about-bottom .list { font-size: 11px; line-height: 1.35; }
+.about-bottom .list { font-size: 12px; line-height: 14px; letter-spacing: 0.48px; text-transform: uppercase; }
 .about-bottom figure { margin: 0; }
-.about-bottom figcaption { font-size: 10px; margin-top: 6px; }
+.about-bottom figcaption { font-size: 12px; line-height: 14px; letter-spacing: 0.48px; text-transform: uppercase; margin-top: 6px; }
 
 /* ---------- Lightbox (zoom only, no project view) ---------- */
 .lb { position: fixed; inset: 0; z-index: 40; background: var(--bg); display: none; align-items: center; justify-content: center; padding: 44px var(--pad) var(--pad); cursor: zoom-out; }
