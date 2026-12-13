@@ -24,6 +24,32 @@
     }).join("") + `</div><div class="dims"><div>Dimensions</div><div class="dims-val"></div></div>`;
   }
 
+  /* ---------- Intro: click through pieces, one side at a time ---------- */
+  const pool = [];
+  (S.intro && S.intro.length ? S.intro : null || C.flatMap((c) => c.images.slice(0, 3).map((im) => `${c.slug}/${im.f}`)))
+    .forEach((key) => {
+      const [slug, f] = key.split("/");
+      const c = C.find((x) => x.slug === slug); const im = c && c.images.find((x) => x.f === f);
+      if (im) pool.push({ c, im, w: W[key] });
+    });
+  // Fixed layouts so each step lands in a considered spot (width %, top %, left %).
+  const spots = [[78, 14, 11], [56, 30, 22], [70, 20, 4], [48, 36, 34], [64, 12, 18], [52, 26, 40], [74, 22, 13]];
+  let step = 0;
+  function showIntro(n) {
+    step = (n + pool.length) % pool.length;
+    const p = pool[step], side = matchMedia("(max-width: 760px)").matches ? 0 : step % 2, sp = spots[step % spots.length];
+    const img = `<img src="${src(p.c, p.im)}" alt="${p.w ? esc(p.w.title) : p.c.title}" style="width:${sp[0]}%;top:${sp[1]}%;left:${sp[2]}%">`;
+    $(`#slot-${side}`).innerHTML = img;
+    $(`#slot-${1 - side}`).innerHTML = "";
+    $("#intro-ctr").textContent = `${String(step + 1).padStart(2, "0")} / ${pool.length}`;
+    $("#intro-ttl").innerHTML = p.w ? `${esc(p.w.title)}<br>${p.w.year ? esc(p.w.year) : p.c.title}` : `${p.c.title}<br>&nbsp;`;
+    const nxt = pool[(step + 1) % pool.length]; new Image().src = src(nxt.c, nxt.im);
+  }
+  $("#intro-name").textContent = S.name;
+  $("#intro-mark").textContent = S.subtitle || "";
+  $("#intro-next").addEventListener("click", () => showIntro(step + 1));
+  if (pool.length) showIntro(0);
+
   /* ---------- Overview ---------- */
   const ov = $("#overview");
   const titles = [], blocks = [];
@@ -120,10 +146,12 @@
 
   /* ---------- Navigation ---------- */
   function setView(v) {
+    document.body.classList.toggle("view-intro", v === "intro");
     document.body.classList.toggle("view-index", v === "index");
     $("#nav-index").classList.toggle("on", v === "index");
     $("#nav-overview").classList.toggle("on", v !== "index");
-    if (location.hash !== (v === "index" ? "#index" : "")) history.replaceState(null, "", v === "index" ? "#index" : location.pathname);
+    const h = v === "index" ? "#index" : v === "overview" ? "#work" : "";
+    if (location.hash !== h) history.replaceState(null, "", h || location.pathname);
     updateStack();
   }
   function closeAbout() { document.body.classList.remove("about-open"); $("#nav-about").classList.remove("on"); }
@@ -154,6 +182,12 @@
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAbout(); });
 
-  window.addEventListener("hashchange", () => setView(location.hash === "#index" ? "index" : "overview"));
-  setView(location.hash === "#index" ? "index" : "overview");
+  const fromHash = () => location.hash === "#index" ? "index" : location.hash === "#work" ? "overview" : "intro";
+  window.addEventListener("hashchange", () => setView(fromHash()));
+  setView(fromHash());
+  document.addEventListener("keydown", (e) => {
+    if (!document.body.classList.contains("view-intro") || document.body.classList.contains("about-open")) return;
+    if (e.key === "ArrowRight") showIntro(step + 1);
+    if (e.key === "ArrowLeft") showIntro(step - 1);
+  });
 })();
