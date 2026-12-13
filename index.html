@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jack Samels — Collage</title>
+<meta name="claude:search" content="A portfolio website of hand-cut paper collage, organised into fourteen numbered collections. Visitors scroll a long overview of large images with pinned collection titles, switch to a dense numbered index grid, or open an about panel. Warm off-white gallery layout with small serif captions and a bold sans name, similar to a design gallery or museum catalogue site.">
+<meta name="description" content="Hand-cut paper collage by Jack Samels.">
+<link rel="preload" href="fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="bar caps">
+  <div>
+    <a data-go="overview">Collection</a><span class="paren">(</span><a data-go="overview" id="nav-overview">Overview</a> / <a data-go="index" id="nav-index">Index</a><span class="paren">)</span>
+  </div>
+  <a data-go="about" id="nav-about">About</a>
+</nav>
+
+<header class="hero" id="hero">
+  <img id="hero-img" alt="">
+  <div class="mark">
+    <h1 id="hero-name"></h1>
+    <div class="sub caps" id="hero-sub"></div>
+  </div>
+</header>
+
+<main id="overview"></main>
+
+<section id="index"><div class="grid" id="grid"></div></section>
+
+<section id="about" aria-label="About">
+  <div class="about-top">
+    <p class="bio" id="about-bio"></p>
+    <div class="contact" id="about-contact"></div>
+    <div class="vert" id="about-vert"></div>
+  </div>
+  <div class="about-bottom">
+    <div class="list" id="about-list"></div>
+    <figure id="about-fig1"></figure>
+    <figure id="about-fig2"></figure>
+  </div>
+</section>
+
+<script src="settings.js"></script>
+<script src="collections.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

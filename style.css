@@ -1,0 +1,99 @@
+@font-face { font-family: "Newsreader"; src: url(fonts/newsreader-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url(fonts/newsreader-latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url(fonts/archivo-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  --bg: #fffcf8;
+  --ink: #231f20;
+  --muted: #8a8480;
+  --line: 15px;          /* height of one stacked title line */
+  --top: 34px;           /* where the title stack starts */
+  --pad: 12px;
+  --small: 10.5px;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--serif); font-size: 15px; line-height: 1.32; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+.caps { font-size: var(--small); letter-spacing: .06em; text-transform: uppercase; line-height: var(--line); }
+
+/* ---------- Top bar ---------- */
+.bar { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; justify-content: space-between; padding: 8px var(--pad); pointer-events: none; }
+.bar > * { pointer-events: auto; }
+.bar a { cursor: pointer; }
+.bar a.on { text-decoration: underline; text-underline-offset: 2px; }
+.bar .paren { margin: 0 .35em; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+.hero img { width: 100%; height: 100%; object-fit: cover; }
+.hero .mark { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
+.hero h1 { margin: 0; font-family: var(--sans); font-weight: 700; font-size: clamp(34px, 4.6vw, 64px); letter-spacing: .04em; text-transform: uppercase; line-height: 1; }
+.hero .sub { margin-top: 14px; }
+.hero.light h1, .hero.light .sub { color: #fff; }
+
+/* ---------- Overview ---------- */
+#overview { position: relative; display: grid; grid-template-columns: minmax(220px, 27%) 1fr minmax(120px, 16%); column-gap: 24px; padding: 0 var(--pad) 40vh; }
+.o-title, .o-medium { position: sticky; align-self: start; z-index: 5; }
+.o-title { grid-column: 1; padding-top: 0; }
+.o-medium { grid-column: 3; text-align: right; }
+.o-title .name { display: flex; gap: 1.2em; }
+.o-title .desc { margin-top: 6px; max-width: 30ch; font-size: 13px; line-height: 1.32; transition: opacity .2s; }
+.o-title .desc .count { display: block; margin: 12px 0 0 3.2em; font-size: 12px; }
+.o-title .desc .count span { display: block; }
+.o-title.past .desc { opacity: 0; pointer-events: none; height: 0; overflow: hidden; margin: 0; }
+.o-images { grid-column: 2; display: flex; flex-direction: column; gap: 14px; padding-top: var(--top); }
+.o-images img { width: min(100%, 620px); height: auto; margin: 0 auto; background: #f1ece6; }
+.o-images + .o-title { margin-top: 0; }
+.o-block-end { grid-column: 2; height: 22px; }
+.o-title a, .o-medium a { cursor: pointer; }
+
+/* ---------- Index ---------- */
+#index { display: none; padding: 140px var(--pad) 80px; }
+body.view-index #index { display: block; }
+body.view-index #overview, body.view-index .hero { display: none; }
+.grid { display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 10px; row-gap: 26px; }
+.tile .num { margin-bottom: 4px; }
+.tile .box { aspect-ratio: 1 / 1.22; background: #f1ece6; overflow: hidden; position: relative; }
+.tile .box img { width: 100%; height: 100%; object-fit: cover; transition: opacity .25s; }
+.tile.text .box { background: transparent; display: flex; flex-direction: column; justify-content: space-between; padding: 8px 0 2px; }
+.tile.text .box p { margin: 0 0 10px; }
+.tile a:hover img { opacity: .85; }
+
+/* ---------- About ---------- */
+#about { position: fixed; inset: 0; z-index: 25; background: var(--bg); overflow: auto; display: none; padding: 110px var(--pad) 60px; }
+body.about-open #about { display: block; }
+.about-top { display: grid; grid-template-columns: 1fr 1fr 40px; gap: 32px; align-items: start; }
+.about-top .bio { font-size: clamp(18px, 1.9vw, 26px); line-height: 1.22; margin: 0; max-width: 34ch; }
+.about-top .contact { font-size: clamp(18px, 1.9vw, 26px); line-height: 1.22; padding-left: 14%; }
+.about-top .contact a, .about-top .contact div { display: block; }
+.about-top .vert { writing-mode: vertical-rl; font-family: var(--sans); font-weight: 700; font-size: 26px; letter-spacing: .06em; text-transform: uppercase; justify-self: end; }
+.about-bottom { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 24px; margin-top: 70px; align-items: end; }
+.about-bottom .list { font-size: 11px; line-height: 1.35; }
+.about-bottom figure { margin: 0; }
+.about-bottom figcaption { font-size: 10px; margin-top: 6px; }
+
+/* ---------- Lightbox (zoom only, no project view) ---------- */
+.lb { position: fixed; inset: 0; z-index: 40; background: var(--bg); display: none; align-items: center; justify-content: center; padding: 44px var(--pad) var(--pad); cursor: zoom-out; }
+.lb.on { display: flex; }
+.lb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.lb .cap { position: fixed; left: var(--pad); bottom: 10px; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  :root { --pad: 10px; }
+  .bar { background: var(--bg); }
+  #overview { grid-template-columns: 1fr; column-gap: 0; padding-bottom: 20vh; }
+  .o-title { grid-column: 1; position: static; background: var(--bg); padding: 26px 0 8px; }
+  .o-title.past .desc { opacity: 1; height: auto; margin-top: 6px; }
+  .o-medium { display: none; }
+  .o-images { grid-column: 1; padding-top: 6px; }
+  .grid { grid-template-columns: repeat(3, 1fr); }
+  #index { padding-top: 70px; }
+  .about-top, .about-bottom { grid-template-columns: 1fr; }
+  .about-top .vert { display: none; }
+  .about-top .contact { padding-left: 0; }
+}
