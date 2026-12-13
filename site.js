@@ -178,6 +178,7 @@
   /* ---------- Navigation ---------- */
   function setView(v) {
     document.body.classList.toggle("view-intro", v === "intro");
+    document.documentElement.classList.toggle("snap", v === "overview");
     document.body.classList.toggle("view-index", v === "index");
     $("#nav-index").classList.toggle("on", v === "index");
     $("#nav-overview").classList.toggle("on", v !== "index");
