@@ -28,7 +28,7 @@ window.SITE = {
   },
 
   about: {
-    bio: "Jack Samels is a photographer and collage artist whose practice is shaped by years of working with shape, color, and found material. Alongside selling fine-art prints, he produces private commissions in both collage and photography, each project grounded in a careful, intuitive approach to composition.",
+    bio: "Jack Samels is a collage artist whose practice is shaped by years of working with shape, color, and found material. Alongside selling fine-art prints, he produces private commissions, each project grounded in a careful, intuitive approach to composition.",
     contact: [
       { label: "@jack_samels", href: "https://www.instagram.com/jack_samels/" },
       { label: "Email — add address", href: "" }
