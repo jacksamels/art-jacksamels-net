@@ -110,18 +110,18 @@ body.view-index #overview, body.view-index .hero { display: none; }
 .tile.text .box p { margin: 0 0 10px; }
 .tile a:hover img { opacity: .85; }
 
-/* ---------- About ---------- */
-#about { position: fixed; inset: 0; z-index: 25; background: var(--bg); overflow: auto; display: none; padding: 110px var(--pad) 60px; }
-body.about-open #about { display: block; }
-.about-top { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
-.about-top .bio { font-size: clamp(18px, 1.9vw, 26px); line-height: 1.22; margin: 0; max-width: 34ch; }
-.about-top .contact { font-size: clamp(18px, 1.9vw, 26px); line-height: 1.22; padding-left: 14%; }
-.about-top .contact a, .about-top .contact div { display: block; }
-.about-top .vert { writing-mode: vertical-rl; font-family: var(--serif); font-weight: 400; font-size: 26px; letter-spacing: .06em; text-transform: uppercase; justify-self: end; }
-.about-bottom { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 24px; margin-top: 70px; align-items: end; }
-.about-bottom .list { font-size: 12px; line-height: 14px; letter-spacing: 0.48px; text-transform: uppercase; }
-.about-bottom figure { margin: 0; }
-.about-bottom figcaption { font-size: 12px; line-height: 14px; letter-spacing: 0.48px; text-transform: uppercase; margin-top: 6px; }
+/* ---------- About: a panel that drops in from the top and pushes the page down ---------- */
+#about { position: fixed; top: 0; left: 0; right: 0; z-index: 35; min-height: 46vh; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 24px; align-content: start; padding: 10px var(--pad) 40px; background: var(--wash); transform: translateY(-100%); visibility: hidden; }
+#about .ab-label { font-size: var(--small); line-height: var(--line); letter-spacing: 0.48px; text-transform: uppercase; margin-bottom: 10px; }
+#about p { margin: 0; max-width: 46ch; }
+#about a, #about #about-lines div, #about #about-contact div { display: block; }
+#about a { width: max-content; }
+#about a:hover { text-decoration: underline; text-underline-offset: 2px; }
+#about #about-contact, #about #about-lines, #about #about-copy { color: var(--muted); }
+#about #about-contact a:hover { color: var(--ink); }
+body.about-open .bar, body.about-open .intro, body.about-open #overview, body.about-open #index, body.about-open .foot { transform: translateY(var(--about-h, 46vh)); }
+body.about-open .bar { background: transparent; }
+body.about-open .intro::after { opacity: 0; }
 
 /* ---------- Lightbox (zoom only, no project view) ---------- */
 .lb { position: fixed; inset: 0; z-index: 40; background: var(--bg); display: none; align-items: center; justify-content: center; padding: 44px var(--pad) var(--pad); cursor: zoom-out; }
@@ -153,9 +153,8 @@ body.view-intro .foot { display: none; }
   .intro .slot img { max-height: 100%; }
   .intro-cap { left: var(--pad); }
   #index { padding-top: 70px; }
-  .about-top, .about-bottom { grid-template-columns: 1fr; }
-  .about-top .vert { display: none; }
-  .about-top .contact { padding-left: 0; }
+  #about { grid-template-columns: 1fr 1fr; min-height: 0; row-gap: 22px; }
+  #about .ab-bio { grid-column: 1 / -1; }
 }
 
 /* ---------- Color per collection ---------- */
@@ -169,3 +168,8 @@ body, .intro, #about, .lb { background: var(--wash); transition: background-colo
 .o-title.cur .name, .o-title .work.on, .o-title .work:hover, .intro-cap .ttl { color: var(--accent); transition: color .6s ease; }
 .tile.text .box { color: var(--tile-accent, var(--ink)); }
 .tile.text .box::before { content: ""; display: block; height: 3px; background: var(--tile-accent, transparent); margin-bottom: 8px; }
+
+/* About push-down timing (after the color wash so it wins) */
+html #about { transition: transform .7s cubic-bezier(.7, 0, .2, 1), visibility 0s .7s, background-color .6s ease; }
+html body.about-open #about { transform: none; visibility: visible; transition: transform .7s cubic-bezier(.7, 0, .2, 1), visibility 0s, background-color .6s ease; }
+html .bar, html .intro, html #overview, html #index, html .foot { transition: transform .7s cubic-bezier(.7, 0, .2, 1), background-color .6s ease; }

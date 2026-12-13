@@ -153,10 +153,13 @@
   /* ---------- About ---------- */
   const A = S.about || {};
   $("#about-bio").textContent = A.bio || "";
-  $("#about-contact").innerHTML = (A.contact || []).map(x => x.href ? `<a href="${x.href}"${x.href.startsWith("mailto:") ? "" : " target=\"_blank\" rel=\"noopener\""}>${x.label}</a>` : `<div>${x.label}</div>`).join("") + (A.lines || []).map(l => `<div>${l}</div>`).join("");
-  (A.images || []).slice(0, 2).forEach((p, i) => {
-    $(`#about-fig${i + 1}`).innerHTML = `<img src="${p}" alt="" loading="lazy">`;
-  });
+  $("#about-contact").innerHTML = (A.contact || []).map(x => x.href ? `<a href="${x.href}"${x.href.startsWith("mailto:") ? "" : " target=\"_blank\" rel=\"noopener\""}>${x.label}</a>` : `<div>${x.label}</div>`).join("");
+  $("#about-lines").innerHTML = (A.lines || []).map(l => `<div>${l}</div>`).join("");
+  $("#about-copy").textContent = `© ${new Date().getFullYear()} ${S.name}`;
+  // The panel drops in from the top and pushes the whole page down by its height.
+  const aboutEl = $("#about");
+  function sizeAbout() { root0.style.setProperty("--about-h", aboutEl.offsetHeight + "px"); }
+  window.addEventListener("resize", sizeAbout);
 
   /* ---------- Light / dark ---------- */
   const root = document.documentElement;
@@ -200,22 +203,28 @@
     if (v === "index") indexTint();
     if (v === "intro" && pool.length) tint(pool[step].c);
   }
-  function closeAbout() { document.body.classList.remove("about-open"); $("#nav-about").classList.remove("on"); }
+  function setAbout(open) {
+    sizeAbout();
+    document.body.classList.toggle("about-open", open);
+    const a = $("#nav-about"); a.classList.toggle("on", open); a.textContent = open ? "Close" : "About";
+  }
+  function closeAbout() { setAbout(false); }
   function scrollToEl(node) {
     const y = node.getBoundingClientRect().top + window.scrollY - 34;
     window.scrollTo({ top: y });
   }
 
+  // While About is open, a click on the pushed-down page just closes it.
+  document.addEventListener("click", (e) => {
+    if (document.body.classList.contains("about-open") && !e.target.closest("#about, [data-go='about']")) {
+      e.preventDefault(); e.stopPropagation(); closeAbout();
+    }
+  }, true);
   document.addEventListener("click", (e) => {
     const go = e.target.closest("[data-go]");
     if (go) {
       const v = go.dataset.go;
-      if (v === "about") {
-        const open = !document.body.classList.contains("about-open");
-        document.body.classList.toggle("about-open", open);
-        go.classList.toggle("on", open);
-        return;
-      }
+      if (v === "about") { setAbout(!document.body.classList.contains("about-open")); return; }
       closeAbout();
       setView(v);
       window.scrollTo({ top: 0 });
