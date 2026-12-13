@@ -6,9 +6,7 @@
   const n = C.length;
 
   /* ---------- Hero ---------- */
-  $("#hero-img").src = S.heroImage;
-  $("#hero-name").textContent = S.name;
-  $("#hero-sub").textContent = S.subtitle;
+
 
   const W = S.works || {};
   const work = (c, im) => W[`${c.slug}/${im.f}`];

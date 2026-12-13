@@ -5,7 +5,6 @@
 window.SITE = {
   name: "Jack Samels",
   subtitle: "Collage",
-  heroImage: "img/collection-i/05.jpg",   // the opening full-screen image
   medium: "",                             // right-hand label in Overview ("" hides it)
 
   // Optional per-collection details. Leave "" to hide.
