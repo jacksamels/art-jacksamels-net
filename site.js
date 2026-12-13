@@ -159,14 +159,13 @@
   });
   paintToggles();
 
-  /* ---------- Cursor: a dot that swells over anything clickable ---------- */
+  /* ---------- Cursor: a dot that inverts whatever is under it ---------- */
   const cur = $("#cursor");
   if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
     root.classList.add("has-cursor");
     let x = -100, y = -100, cx = -100, cy = -100;
     document.addEventListener("mousemove", (e) => {
       x = e.clientX; y = e.clientY; cur.classList.remove("hide");
-      cur.classList.toggle("big", !e.target.closest("#index") && !!e.target.closest("a, [data-go], [data-jump], [data-img], .theme-toggle"));
     });
     document.addEventListener("mouseleave", () => cur.classList.add("hide"));
     (function loop() {

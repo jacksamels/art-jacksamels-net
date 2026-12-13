@@ -46,8 +46,7 @@ img { display: block; max-width: 100%; }
 .bar .right { display: flex; gap: 1.6em; }
 @media (hover: hover) and (pointer: fine) {
   html.has-cursor, html.has-cursor * { cursor: none !important; }
-  .cursor { position: fixed; left: 0; top: 0; z-index: 100; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--ink); pointer-events: none; transition: width .2s, height .2s, margin .2s, opacity .2s, background-color .25s; }
-  .cursor.big { width: 34px; height: 34px; margin: -17px 0 0 -17px; opacity: .45; }
+  .cursor { position: fixed; left: 0; top: 0; z-index: 100; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #fff; mix-blend-mode: difference; pointer-events: none; transition: opacity .2s; }
   .cursor.hide { opacity: 0; }
 }
 @media not ((hover: hover) and (pointer: fine)) { .cursor { display: none; } }
