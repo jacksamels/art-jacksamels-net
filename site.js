@@ -214,9 +214,9 @@
     window.scrollTo({ top: y });
   }
 
-  // While About is open, a click on the pushed-down page just closes it.
+  // While About is open, any click that isn't on a link in the panel closes it.
   document.addEventListener("click", (e) => {
-    if (document.body.classList.contains("about-open") && !e.target.closest("#about, [data-go='about']")) {
+    if (document.body.classList.contains("about-open") && !e.target.closest("#about a, [data-go='about']")) {
       e.preventDefault(); e.stopPropagation(); closeAbout();
     }
   }, true);

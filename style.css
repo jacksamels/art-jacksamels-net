@@ -111,7 +111,7 @@ body.view-index #overview, body.view-index .hero { display: none; }
 .tile a:hover img { opacity: .85; }
 
 /* ---------- About: a panel that drops in from the top and pushes the page down ---------- */
-#about { position: fixed; top: 0; left: 0; right: 0; z-index: 35; min-height: 46vh; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 24px; align-content: start; padding: 10px var(--pad) 40px; background: var(--wash); transform: translateY(-100%); visibility: hidden; }
+#about { cursor: n-resize; position: fixed; top: 0; left: 0; right: 0; z-index: 35; min-height: 46vh; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 24px; align-content: start; padding: 10px var(--pad) 40px; background: var(--wash); transform: translateY(-100%); visibility: hidden; }
 #about .ab-label { font-size: var(--small); line-height: var(--line); letter-spacing: 0.48px; text-transform: uppercase; margin-bottom: 10px; }
 #about p { margin: 0; max-width: 46ch; }
 #about a, #about #about-lines div, #about #about-contact div { display: block; }
