@@ -64,8 +64,7 @@
     t.innerHTML =
       `<a class="name" data-jump="${k}"><span>${c.title}</span>${d.year ? `<span>(${d.year})</span>` : ""}</a>` +
       `<div class="desc">${d.text ? `<div>${d.text}</div>` : ""}` +
-      worksList(c) +
-      `<span class="count"><span>Works</span><span>${c.images.length} pieces</span></span></div>`;
+      worksList(c) + `</div>`;
 
     const m = el("div", "o-medium caps");
     m.style.gridRow = `${k + 1} / ${n + 1}`;
