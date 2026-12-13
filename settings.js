@@ -7,7 +7,7 @@ window.SITE = {
   subtitle: "Collage",
   medium: "",                             // right-hand label in Overview ("" hides it)
 
-  // TEST: one color per collection, picked from its pieces. Tints the page as you scroll in.
+  // One color per collection, picked from its pieces. Tints the page as you scroll in.
   colors: {
     "collection-i": "#cf7e47", "collection-ii": "#4f93a6", "collection-iii": "#7d8a3c",
     "collection-iv": "#f08a1c", "collection-v": "#c99a55", "collection-vi": "#c9a040",

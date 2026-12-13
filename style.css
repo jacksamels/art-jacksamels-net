@@ -154,7 +154,7 @@ body.view-intro .foot { display: none; }
   .about-top .contact { padding-left: 0; }
 }
 
-/* ---------- TEST: color per collection ---------- */
+/* ---------- Color per collection ---------- */
 :root { --accent: var(--ink); --wash: color-mix(in srgb, var(--accent) 9%, var(--bg)); }
 html.dark { --wash: color-mix(in srgb, var(--accent) 12%, var(--bg)); }
 body, .intro, #about, .lb { background: var(--wash); transition: background-color .6s ease, color .25s; }
