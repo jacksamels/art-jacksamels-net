@@ -126,8 +126,7 @@
     grid.appendChild(head);
     c.images.forEach((im, i) => {
       const t = el("div", "tile");
-      const w = work(c, im);
-      t.innerHTML = `<div class="num caps">${k + 1}.${i + 1}${w ? ` <span class="t">${esc(w.title)}</span>` : ""}</div><a class="box" data-img="${c.slug}-${im.f}"><img loading="lazy" decoding="async" src="${src(c, im, true)}" alt="${c.title}, ${i + 1}"></a>`;
+      t.innerHTML = `<div class="num caps">${k + 1}.${i + 1}</div><a class="box" data-img="${c.slug}-${im.f}"><img loading="lazy" decoding="async" src="${src(c, im, true)}" alt="${c.title}, ${i + 1}"></a>`;
       grid.appendChild(t);
     });
   });
