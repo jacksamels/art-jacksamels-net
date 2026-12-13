@@ -31,7 +31,7 @@ window.SITE = {
     bio: "Jack Samels is a collage artist whose practice is shaped by years of working with shape, color, and found material. Alongside selling fine-art prints, he produces private commissions, each project grounded in a careful, intuitive approach to composition.",
     contact: [
       { label: "@jack_samels", href: "https://www.instagram.com/jack_samels/" },
-      { label: "Email — add address", href: "" }
+      { label: "jacksamels@gmail.com", href: "mailto:jacksamels@gmail.com" }
     ],
     lines: ["Minneapolis, Minnesota"],
     images: ["img/collection-iv/01.jpg", "img/collection-v/01.jpg"]

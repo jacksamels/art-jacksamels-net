@@ -79,7 +79,7 @@
   const A = S.about || {};
   $("#about-bio").textContent = A.bio || "";
   $("#about-vert").textContent = S.name;
-  $("#about-contact").innerHTML = (A.contact || []).map(x => x.href ? `<a href="${x.href}" target="_blank" rel="noopener">${x.label}</a>` : `<div>${x.label}</div>`).join("") + (A.lines || []).map(l => `<div>${l}</div>`).join("");
+  $("#about-contact").innerHTML = (A.contact || []).map(x => x.href ? `<a href="${x.href}"${x.href.startsWith("mailto:") ? "" : " target=\"_blank\" rel=\"noopener\""}>${x.label}</a>` : `<div>${x.label}</div>`).join("") + (A.lines || []).map(l => `<div>${l}</div>`).join("");
   $("#about-list").innerHTML = `<div>Collections:</div>` + C.map(c => `<div>${c.title}</div>`).join("");
   (A.images || []).slice(0, 2).forEach((p, i) => {
     $(`#about-fig${i + 1}`).innerHTML = `<img src="${p}" alt="" loading="lazy">`;
