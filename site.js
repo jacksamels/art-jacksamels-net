@@ -144,6 +144,42 @@
     $(`#about-fig${i + 1}`).innerHTML = `<img src="${p}" alt="" loading="lazy">`;
   });
 
+  /* ---------- Light / dark ---------- */
+  const root = document.documentElement;
+  function paintToggles() {
+    document.querySelectorAll(".theme-toggle").forEach((t) => {
+      t.textContent = root.classList.contains("dark") ? "Light" : "Dark";
+      t.setAttribute("aria-label", root.classList.contains("dark") ? "Switch to light mode" : "Switch to dark mode");
+    });
+  }
+  function toggleTheme() {
+    const dark = root.classList.toggle("dark");
+    try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+    paintToggles();
+  }
+  document.querySelectorAll(".theme-toggle").forEach((t) => {
+    t.addEventListener("click", toggleTheme);
+    t.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleTheme(); } });
+  });
+  paintToggles();
+
+  /* ---------- Cursor: a dot that swells over anything clickable ---------- */
+  const cur = $("#cursor");
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    root.classList.add("has-cursor");
+    let x = -100, y = -100, cx = -100, cy = -100;
+    document.addEventListener("mousemove", (e) => {
+      x = e.clientX; y = e.clientY; cur.classList.remove("hide");
+      cur.classList.toggle("big", !!e.target.closest("a, [data-go], [data-jump], [data-img], .theme-toggle"));
+    });
+    document.addEventListener("mouseleave", () => cur.classList.add("hide"));
+    (function loop() {
+      cx += (x - cx) * 0.35; cy += (y - cy) * 0.35;
+      cur.style.transform = `translate(${cx}px, ${cy}px)`;
+      requestAnimationFrame(loop);
+    })();
+  }
+
   /* ---------- Navigation ---------- */
   function setView(v) {
     document.body.classList.toggle("view-intro", v === "intro");
