@@ -87,6 +87,9 @@
       img.alt = work(c, im) ? `${work(c, im).title}, ${c.title}` : `${c.title}, ${i + 1}`;
       img.id = `${c.slug}-${im.f}`;
       b.appendChild(img);
+      // Phones: a caption under each piece instead of the long title list.
+      const w = work(c, im);
+      if (w) b.appendChild(el("div", "m-cap caps", `<span>${esc(w.title)}</span>${w.year ? `<span>(${esc(w.year)})</span>` : ""}${w.size ? `<span class="sz">${esc(w.size)}</span>` : ""}`));
     });
 
     ov.append(t, b, m);

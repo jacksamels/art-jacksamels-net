@@ -98,6 +98,8 @@ html.snap { scroll-snap-type: y proximity; }
 .o-block-end { grid-column: 2; height: 22px; }
 .o-title a, .o-medium a { cursor: pointer; }
 
+.m-cap { display: none; }
+
 /* ---------- Index ---------- */
 #index { display: none; padding: 140px var(--pad) 80px; }
 body.view-index #index { display: block; }
@@ -139,7 +141,11 @@ body.view-intro .foot { display: none; }
   :root { --pad: 10px; }
   .bar { background: var(--bg); }
   #overview { grid-template-columns: 1fr; column-gap: 0; padding-bottom: 20vh; }
-  .o-title { grid-column: 1; position: static; background: var(--bg); padding: 26px 0 8px; }
+  .o-title { grid-column: 1; position: static; background: var(--bg); padding: 48px 0 8px; }
+  .o-title .works, .o-title .dims { display: none; }
+  .m-cap { display: flex; gap: 1em; flex-wrap: wrap; margin: -8px 0 10px; color: var(--muted); }
+  .m-cap span:first-child { color: var(--ink); }
+  .m-cap .sz { margin-left: auto; text-transform: none; }
   .o-title.past .desc { opacity: 1; height: auto; margin-top: 6px; }
   .o-medium { display: none; }
   .o-images { grid-column: 1; padding-top: 6px; }
