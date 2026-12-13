@@ -153,3 +153,15 @@ body.view-intro .foot { display: none; }
   .about-top .vert { display: none; }
   .about-top .contact { padding-left: 0; }
 }
+
+/* ---------- TEST: color per collection ---------- */
+:root { --accent: var(--ink); --wash: color-mix(in srgb, var(--accent) 9%, var(--bg)); }
+html.dark { --wash: color-mix(in srgb, var(--accent) 12%, var(--bg)); }
+body, .intro, #about, .lb { background: var(--wash); transition: background-color .6s ease, color .25s; }
+@media (max-width: 760px) { .bar, .o-title { background: var(--wash); } }
+.intro::before, .intro::after, .intro .pane.left { border-color: var(--accent); transition: border-color .6s ease; }
+.theme-toggle { border-color: var(--accent); transition: border-color .6s ease; }
+.theme-toggle .knob { background: var(--accent); transition: transform .2s, background-color .6s ease; }
+.o-title.cur .name, .o-title .work.on, .o-title .work:hover, .intro-cap .ttl { color: var(--accent); transition: color .6s ease; }
+.tile.text .box { color: var(--tile-accent, var(--ink)); }
+.tile.text .box::before { content: ""; display: block; height: 3px; background: var(--tile-accent, transparent); margin-bottom: 8px; }

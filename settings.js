@@ -7,6 +7,15 @@ window.SITE = {
   subtitle: "Collage",
   medium: "",                             // right-hand label in Overview ("" hides it)
 
+  // TEST: one color per collection, picked from its pieces. Tints the page as you scroll in.
+  colors: {
+    "collection-i": "#cf7e47", "collection-ii": "#4f93a6", "collection-iii": "#7d8a3c",
+    "collection-iv": "#f08a1c", "collection-v": "#c99a55", "collection-vi": "#c9a040",
+    "collection-vii": "#db9c2b", "collection-viii": "#2a5bb0", "collection-ix": "#c8a45a",
+    "collection-x": "#1b5cc4", "collection-xi": "#9aa23a", "collection-xii": "#e0301a",
+    "collection-xiii": "#b4532a", "collection-xiv": "#e4285a"
+  },
+
   // Optional per-collection details. Leave "" to hide.
   // Keys match the collection titles.
   details: {

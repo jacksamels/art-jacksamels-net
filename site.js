@@ -33,6 +33,12 @@
   // Fixed layouts so each step lands in a considered spot (width %, top %, left %).
   const spots = [[78, 14, 11], [56, 30, 22], [70, 20, 4], [48, 36, 34], [64, 12, 18], [52, 26, 40], [74, 22, 13]];
   let step = 0;
+  const COL = S.colors || {};
+  const root0 = document.documentElement;
+  function tint(c) {
+    const v = c && COL[c.slug];
+    if (v) root0.style.setProperty("--accent", v); else root0.style.removeProperty("--accent");
+  }
   function showIntro(n) {
     step = (n + pool.length) % pool.length;
     const p = pool[step], side = matchMedia("(max-width: 760px)").matches ? 0 : step % 2, sp = spots[step % spots.length];
@@ -41,6 +47,7 @@
     $(`#slot-${1 - side}`).innerHTML = "";
     $("#intro-ctr").textContent = `${String(step + 1).padStart(2, "0")} / ${pool.length}`;
     $("#intro-ttl").innerHTML = p.w ? `${esc(p.w.title)}<br>${p.w.year ? esc(p.w.year) : p.c.title}` : `${p.c.title}<br>&nbsp;`;
+    tint(p.c);
     const nxt = pool[(step + 1) % pool.length]; new Image().src = src(nxt.c, nxt.im);
   }
   $("#intro-name").textContent = S.name;
@@ -94,6 +101,8 @@
     let cur = -1;
     blocks.forEach((b, k) => { if (b.getBoundingClientRect().top < mid) cur = k; });
     titles.forEach((t, k) => t.classList.toggle("past", k < cur));
+    titles.forEach((t, k) => t.classList.toggle("cur", k === Math.max(cur, 0)));
+    tint(C[Math.max(cur, 0)]);
     // Highlight the titled piece nearest the middle of the screen.
     if (cur < 0) return;
     const c = C[cur], t = titles[cur];
@@ -120,6 +129,7 @@
   C.forEach((c, k) => {
     const d = (S.details && S.details[c.title]) || {};
     const head = el("div", "tile text");
+    if (COL[c.slug]) head.style.setProperty("--tile-accent", COL[c.slug]);
     head.innerHTML =
       `<div class="num caps">${k + 1}.0</div>` +
       `<a class="box caps" data-jump="${k}"><div><p>${c.title}</p>${d.year ? `<p>(${d.year})</p>` : ""}<p>${c.images.length} pieces</p></div><div>${S.medium || ""}</div></a>`;
@@ -130,6 +140,16 @@
       grid.appendChild(t);
     });
   });
+
+  // Index: tint with the collection whose header has scrolled past the top third.
+  const heads = [...grid.querySelectorAll(".tile.text")];
+  function indexTint() {
+    if (!document.body.classList.contains("view-index")) return;
+    let k = 0;
+    heads.forEach((h, i) => { if (h.getBoundingClientRect().top < window.innerHeight * 0.4) k = i; });
+    tint(C[k]);
+  }
+  window.addEventListener("scroll", indexTint, { passive: true });
 
   /* ---------- About ---------- */
   const A = S.about || {};
@@ -184,6 +204,8 @@
     const h = v === "index" ? "#index" : v === "overview" ? "#work" : "";
     if (location.hash !== h) history.replaceState(null, "", h || location.pathname);
     updateStack();
+    if (v === "index") indexTint();
+    if (v === "intro" && pool.length) tint(pool[step].c);
   }
   function closeAbout() { document.body.classList.remove("about-open"); $("#nav-about").classList.remove("on"); }
   function scrollToEl(node) {
