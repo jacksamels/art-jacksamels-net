@@ -166,7 +166,7 @@
     let x = -100, y = -100, cx = -100, cy = -100;
     document.addEventListener("mousemove", (e) => {
       x = e.clientX; y = e.clientY; cur.classList.remove("hide");
-      cur.classList.toggle("big", !!e.target.closest("a, [data-go], [data-jump], [data-img], .theme-toggle"));
+      cur.classList.toggle("big", !e.target.closest("#index") && !!e.target.closest("a, [data-go], [data-jump], [data-img], .theme-toggle"));
     });
     document.addEventListener("mouseleave", () => cur.classList.add("hide"));
     (function loop() {
