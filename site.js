@@ -169,6 +169,9 @@
   $("#idx-scatter").addEventListener("click", () => setScatter(true, scattered));
   $("#idx-sort").addEventListener("click", () => setScatter(false));
   window.addEventListener("resize", () => { if (document.body.classList.contains("view-index")) layoutScraps(); });
+  // Re-lay once styles, fonts and images have settled, so the table is measured right.
+  window.addEventListener("load", layoutScraps);
+  if (document.fonts) document.fonts.ready.then(layoutScraps);
 
   // Drag a scrap; a short press still opens the piece.
   let drag = null;
