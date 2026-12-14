@@ -74,11 +74,11 @@ window.SITE = {
       { label: "jacksamels@gmail.com", href: "mailto:jacksamels@gmail.com" }
     ],
     lines: ["Minneapolis, Minnesota"],
-    // Artist statement (third person), from his 2018 WePresent feature and his CV notes.
-    statement: "Jack Samels thinks of collage as painting with found ink. Rather than starting from a blank canvas, he works from images that already exist, cutting them quickly and by feel and recycling them into a new context: a glitch, a scrambled signal, a tear in reality. He finds freedom in the limits of paper and glue, and in the balance between the familiar and the abstract that can elicit the vague shape of memory. Each piece is titled afterward from more than a decade of archived notes, poems and scraps of language, so the words arrive the way the images do: found, cut and rearranged.",
+    // Artist statement (third person). Paragraphs are separated by a blank line.
+    statement: "Jack Samels works in gestural paper collage, treating the printed image as raw pigment, a found ink to be cut, torn and reassembled by hand. Each composition begins in excess: magazines dismantled page by page, fragments laid out all at once, then edited by instinct. The cut is quick and bodily, closer to a brushstroke than a plan, and the work is resolved in the act rather than in advance.\n\nWhat emerges are optical puzzles that read first as pure abstraction and only slowly yield their sources: the grain of wood and clay, leather and horn, rust and tar, the familiar surfaces of the handmade world. Samels holds these fragments in suspension between clarity and confusion, robustness and fragility, so that recognition flickers and recedes. The result is less a picture than a disruption, a scrambled signal or a tear in the surface of the real, through which the vague shape of memory comes into view.\n\nTitles arrive last, drawn from more than a decade of notes, poems and scraps of language, so that each piece is named the way it is made: by gathering, cutting and recomposing what already exists.",
     // Site-wide note about availability (not per piece).
     inquire: { label: "Inquire about available works", href: "mailto:jacksamels@gmail.com?subject=Available%20works" },
-    // Exhibitions and press, newest first: [year, entry, optional link]. *Title* is set in italics.
+    // Exhibitions and press, newest first: [year, entry, optional link]. Dead links were removed in Dec 2026. *Title* is set in italics.
     exhibitions: [
       ["2017", "*Low Contrast*, Oxford House, Amsterdam"],
       ["2017", "*Scope Presents: Sam Hertz and Jack Samels*, Spektrum, Berlin"],
@@ -88,14 +88,14 @@ window.SITE = {
     ],
     press: [
       ["2018", "*WePresent*, \u201cGestural paper collages that form a \u2018tear in reality\u2019,\u201d August 2018", "https://wepresent.wetransfer.com/stories/jack-samels-on-shape-color-and-collage"],
-      ["2018", "*Format*, Spotlight, February 2018", "https://www.format.com/spotlight"],
+      ["2018", "*Format*, Spotlight, February 2018"],
       ["2017", "*Harper\u2019s Magazine*, art feature, p. 17, August 2017 (print)", "https://harpers.org/archive/2017/08/"],
       ["2017", "*The Steidz Magazine*, feature, February 2017", "https://thesteidz.com/2017/02/19/jack-samels-art-collage/"],
-      ["2017", "*Toombes*, \u201cVessels,\u201d February 2017", "http://toombes.com/2017/02/10/jack-samels-vessels/"],
-      ["2016", "*Young-Space*, interview, December 2016", "http://www.young-space.com/blog/2016/12/jack-samels"],
-      ["2016", "*Uncommon Tendency*, feature, November 2016", "http://www.uncommontendency.com/2016/11/20/jack-samels/"],
-      ["", "*NOICE*, interview and feature", "https://www.noicemagazine.com/interview-and-features/jack-samels"],
-      ["", "*For-Example*, artist profile", "http://www.for-example.org/profile.php?fullname=jacksamels"]
+      ["2017", "*Toombes*, \u201cVessels,\u201d February 2017"],
+      ["2016", "*Young-Space*, interview, December 2016"],
+      ["2016", "*Uncommon Tendency*, feature, November 2016"],
+      ["", "*NOICE*, interview and feature"],
+      ["", "*For-Example*, artist profile"]
     ],
     images: ["img/collection-iv/01.jpg", "img/collection-v/01.jpg"]
   }

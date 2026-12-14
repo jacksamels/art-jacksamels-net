@@ -196,3 +196,4 @@ html .bar, html .intro, html #overview, html #index, html .foot { transition: tr
 .cv-list a { text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--muted); }
 .cv-list em { font-style: italic; }
 #about .ab-press { max-width: 900px; } .cv-list .cv > span { min-width: 0; }
+#about .ab-stmt p { margin: 0 0 10px; }
