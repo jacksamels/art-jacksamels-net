@@ -68,28 +68,29 @@ window.SITE = {
   },
 
   about: {
-    bio: "Jack Samels is a collage artist whose practice is shaped by years of working with shape, color, and found material. Alongside selling fine-art prints, he produces private commissions, each project grounded in a careful, intuitive approach to composition.",
+    bio: "Jack Samels is a collage artist whose practice is shaped by years of working with shape, color, and found material. Alongside selling fine-art prints, he produces private commissions, each project grounded in a careful, intuitive approach to composition. Born in West Virginia and raised in Boston, he currently lives in Minneapolis.",
     contact: [
       { label: "@jack_samels", href: "https://www.instagram.com/jack_samels/" },
       { label: "jacksamels@gmail.com", href: "mailto:jacksamels@gmail.com" }
     ],
     lines: ["Minneapolis, Minnesota"],
     // Artist statement (third person). Paragraphs are separated by a blank line; single line breaks are kept.
-    statement: "Jack Samels is an American artist based in Minneapolis whose gestural paper collages reconfigure found imagery into abstract compositions. Working by hand and without preparatory drawings, Samels cuts printed material into fragments of color and texture, layering wood, clay, skin and pigment into what he calls optical puzzles: works that first read as pure abstraction, then slowly reveal their sources. Balancing clarity and confusion, his collages explore the instability of recognition and the vague shape of memory. His work has been featured in Harper’s Magazine, WePresent and The Steidz, and exhibited in Amsterdam, Berlin and New York.",
+    statement: "Jack Samels makes gestural paper collages that reconfigure found imagery into abstract compositions. Working by hand and without preparatory drawings, Samels cuts printed material into fragments of color and texture, layering wood, clay, skin and pigment into what he calls optical puzzles: works that first read as pure abstraction, then slowly reveal their sources. Balancing clarity and confusion, his collages explore the instability of recognition and the vague shape of memory. His work has been featured in Harper’s Magazine, WePresent and The Steidz, and exhibited in Amsterdam, Berlin and New York.",
     // Site-wide note about availability (not per piece).
     inquire: { label: "Inquire about available works", href: "mailto:jacksamels@gmail.com?subject=Available%20works" },
     // Exhibitions and press, newest first: [year, entry, optional link]. Dead links were removed in Dec 2026. *Title* is set in italics.
     exhibitions: [
+      ["2019", "*Got it For Cheap*, SureSpace, Minneapolis, US and Europe"],
       ["2017", "*Low Contrast*, Oxford House, Amsterdam"],
       ["2017", "*Scope Presents: Sam Hertz and Jack Samels*, Spektrum, Berlin"],
-      ["2016", "*Vessels*, Wolvenstraat Bar, Amsterdam"],
+      ["2017", "*Vessels*, Wolvenstraat, Amsterdam"],
       ["2016", "*Juried Show*, Rabbithole Gallery, New York"],
       ["2011", "*familiar.Caves*, Wright Museum of Art, Beloit, Wisconsin"]
     ],
     press: [
-      ["2018", "*WePresent*, \u201cGestural paper collages that form a \u2018tear in reality\u2019,\u201d August 2018", "https://wepresent.wetransfer.com/stories/jack-samels-on-shape-color-and-collage"],
+      ["2018", "*WePresent*, interview and feature, \u201cGestural paper collages that form a \u2018tear in reality\u2019,\u201d August 2018", "https://wepresent.wetransfer.com/stories/jack-samels-on-shape-color-and-collage"],
       ["2018", "*Format*, Spotlight, February 2018"],
-      ["2017", "*Harper\u2019s Magazine*, art feature, p. 17, August 2017 (print)", "https://harpers.org/archive/2017/08/"],
+      ["2017", "*Harper\u2019s Magazine*, art feature, p. 17, 2017 (print)", "https://harpers.org/archive/2017/08/"],
       ["2017", "*The Steidz Magazine*, feature, February 2017", "https://thesteidz.com/2017/02/19/jack-samels-art-collage/"],
       ["2017", "*Toombes*, \u201cVessels,\u201d February 2017"],
       ["2016", "*Young-Space*, interview, December 2016"],
