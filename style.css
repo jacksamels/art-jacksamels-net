@@ -181,7 +181,7 @@ html body.about-open #about { transform: none; visibility: visible; transition: 
 html .bar, html .intro, html #overview, html #index, html .foot { transition: transform .7s cubic-bezier(.7, 0, .2, 1), background-color .6s ease; }
 
 /* About: statement, availability, press */
-#about .ab-stmt { margin-top: 12px; color: var(--muted); }
+#about .ab-stmt { margin-top: 22px; color: var(--ink); max-width: 34ch; }
 #about .ab-inq { margin-top: 12px; }
 #about .ab-inq a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 #about .ab-gap { margin-top: 22px; }
@@ -196,4 +196,5 @@ html .bar, html .intro, html #overview, html #index, html .foot { transition: tr
 .cv-list a { text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--muted); }
 .cv-list em { font-style: italic; }
 #about .ab-press { max-width: 900px; } .cv-list .cv > span { min-width: 0; }
-#about .ab-stmt p { margin: 0 0 10px; }
+#about .ab-stmt p { margin: 0 0 16px; }
+#about .ab-stmt p:first-child { font-size: 12px; line-height: 14px; letter-spacing: 0.48px; text-transform: uppercase; color: var(--accent); }

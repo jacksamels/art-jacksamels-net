@@ -158,7 +158,7 @@
   $("#about-bio").textContent = A.bio || "";
   $("#about-contact").innerHTML = (A.contact || []).map(x => x.href ? `<a href="${x.href}"${x.href.startsWith("mailto:") ? "" : " target=\"_blank\" rel=\"noopener\""}>${x.label}</a>` : `<div>${x.label}</div>`).join("");
   $("#about-lines").innerHTML = (A.lines || []).map(l => `<div>${l}</div>`).join("");
-  $("#about-statement").innerHTML = (A.statement || "").split(/\n\n+/).map((t) => `<p>${esc(t)}</p>`).join("");
+  $("#about-statement").innerHTML = (A.statement || "").split(/\n\n+/).map((t) => `<p>${esc(t).replace(/\n/g, "<br>")}</p>`).join("");
   const link = (x) => x ? `<a href="${x.href}">${esc(x.label)}</a>` : "";
   $("#about-inquire").innerHTML = link(A.inquire);
   // CV rows: year on the left; *Title* becomes italics; optional link.
