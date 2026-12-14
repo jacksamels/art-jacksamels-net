@@ -75,7 +75,7 @@ window.SITE = {
     ],
     lines: ["Minneapolis, Minnesota"],
     // Artist statement (third person). Paragraphs are separated by a blank line; single line breaks are kept.
-    statement: "Jack Samels thinks of collage as painting with found ink. Rather than starting from a blank canvas, he recycles existing images into new contexts, creating a glitch, a scrambled signal, a tear in reality. He cuts quickly and by feel, letting the gesture arrange the pieces into visual poems.",
+    statement: "",
     // Site-wide note about availability (not per piece).
     inquire: { label: "Inquire about available works", href: "mailto:jacksamels@gmail.com?subject=Available%20works" },
     // Exhibitions and press, newest first: [year, entry, optional link]. Dead links were removed in Dec 2026. *Title* is set in italics.
