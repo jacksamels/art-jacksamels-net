@@ -161,9 +161,13 @@
   $("#about-statement").textContent = A.statement || "";
   const link = (x) => x ? `<a href="${x.href}">${esc(x.label)}</a>` : "";
   $("#about-inquire").innerHTML = link(A.inquire);
-  $("#about-press").innerHTML =
-    (A.press || []).map(([y, t, u]) => `<div class="cv"><span>${esc(y)}</span><span>${u ? `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t)}</span></div>`).join("") +
-    ((A.pressOnline || []).length ? `<div class="cv"><span>Online</span><span>${A.pressOnline.map(esc).join("<br>")}</span></div>` : "");
+  // CV rows: year on the left; *Title* becomes italics; optional link.
+  const cv = (rows) => (rows || []).map(([y, t, u]) => {
+    const txt = esc(t).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    return `<div class="cv"><span>${esc(y)}</span><span>${u ? `<a href="${u}" target="_blank" rel="noopener">${txt}</a>` : txt}</span></div>`;
+  }).join("");
+  $("#about-exhibitions").innerHTML = cv(A.exhibitions);
+  $("#about-press").innerHTML = cv(A.press);
   [["#foot-inquire", A.inquire]].forEach(([id, x]) => { const a = $(id); if (x) { a.href = x.href; a.textContent = x.label; } else a.remove(); });
   $("#about-copy").textContent = `© ${new Date().getFullYear()} ${S.name}`;
   // The panel drops in from the top and pushes the whole page down by its height.

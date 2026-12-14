@@ -74,17 +74,29 @@ window.SITE = {
       { label: "jacksamels@gmail.com", href: "mailto:jacksamels@gmail.com" }
     ],
     lines: ["Minneapolis, Minnesota"],
-    // Artist statement, drawn from Jack's own words in his 2018 WePresent feature.
-    statement: "I think of collage as painting with found ink. Instead of starting from a blank canvas, I start with images that already exist and recycle them into a new context, to create a glitch effect, a scrambled signal, a tear in reality. I cut quickly and by feel, and the gesture of cutting arranges the pieces into visual poems. I found freedom in the limitations of paper and glue.",
+    // Artist statement (third person), from his 2018 WePresent feature and his CV notes.
+    statement: "Jack Samels thinks of collage as painting with found ink. Rather than starting from a blank canvas, he works from images that already exist, cutting them quickly and by feel and recycling them into a new context: a glitch, a scrambled signal, a tear in reality. Having worked as a sculptor and carpenter in New York before moving into design and art direction, he treats paper as a material with weight and edges, and finds freedom in the limits of paper and glue. A long fascination with light and surface, with how chrome, glass and stone catch and bend what surrounds them, runs through series like Chrome Pretzel, built from his own photographs, and Vessels, which balances the familiar and the abstract to elicit the vague shape of memory. Each piece is titled afterward from more than a decade of archived notes, poems and scraps of language, so the words arrive the way the images do: found, cut and rearranged.",
     // Site-wide note about availability (not per piece).
     inquire: { label: "Inquire about available works", href: "mailto:jacksamels@gmail.com?subject=Available%20works" },
-    // Selected press, newest first: [year, entry, optional link]. Undated online features are listed after.
-    press: [
-      ["2018", "WePresent by WeTransfer, \u201cGestural paper collages that form a \u2018tear in reality\u2019,\u201d words by Alix-Rose Cowie, August 2018", "https://wepresent.wetransfer.com/stories/jack-samels-on-shape-color-and-collage"],
-      ["2018", "Format, Spotlight, February 2018"],
-      ["2017", "Harper\u2019s Magazine, art feature, p. 17, August 2017 (print)"]
+    // Exhibitions and press, newest first: [year, entry, optional link]. *Title* is set in italics.
+    exhibitions: [
+      ["2017", "*Low Contrast*, Oxford House, Amsterdam"],
+      ["2017", "*Scope Presents: Sam Hertz and Jack Samels*, Spektrum, Berlin"],
+      ["2016", "*Vessels*, Wolvenstraat Bar, Amsterdam"],
+      ["2016", "*Juried Show*, Rabbithole Gallery, New York"],
+      ["2011", "*familiar.Caves*, Wright Museum of Art, Beloit, Wisconsin"]
     ],
-    pressOnline: ["NOICE, feature", "Young-Space, interview", "The Steidz Magazine, feature", "Toombes, feature", "For-Example, feature", "Uncommon Tendency, feature"],
+    press: [
+      ["2018", "*WePresent*, \u201cGestural paper collages that form a \u2018tear in reality\u2019,\u201d August 2018", "https://wepresent.wetransfer.com/stories/jack-samels-on-shape-color-and-collage"],
+      ["2018", "*Format*, Spotlight, February 2018", "https://www.format.com/spotlight"],
+      ["2017", "*Harper\u2019s Magazine*, art feature, p. 17, August 2017 (print)", "https://harpers.org/archive/2017/08/"],
+      ["2017", "*The Steidz Magazine*, feature, February 2017", "https://thesteidz.com/2017/02/19/jack-samels-art-collage/"],
+      ["2017", "*Toombes*, \u201cVessels,\u201d February 2017", "http://toombes.com/2017/02/10/jack-samels-vessels/"],
+      ["2016", "*Young-Space*, interview, December 2016", "http://www.young-space.com/blog/2016/12/jack-samels"],
+      ["2016", "*Uncommon Tendency*, feature, November 2016", "http://www.uncommontendency.com/2016/11/20/jack-samels/"],
+      ["", "*NOICE*, interview and feature", "https://www.noicemagazine.com/interview-and-features/jack-samels"],
+      ["", "*For-Example*, artist profile", "http://www.for-example.org/profile.php?fullname=jacksamels"]
+    ],
     images: ["img/collection-iv/01.jpg", "img/collection-v/01.jpg"]
   }
 };
