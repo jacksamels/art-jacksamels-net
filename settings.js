@@ -75,7 +75,7 @@ window.SITE = {
     ],
     lines: ["Minneapolis, Minnesota"],
     // Artist statement (third person). Paragraphs are separated by a blank line; single line breaks are kept.
-    statement: "Paper first. Then the cut.\n\nA page torn from a magazine is already a picture. Jack Samels treats it as material: a field of color, a scrap of texture, a surface waiting to be divided.\n\nHe cuts by hand and at speed.\nNo sketch, no grid.\nThe gesture decides.\n\nWood beside skin. Rust against glaze.\nHorn, clay, tar.\nRecognition arrives late, if at all.\n\nEach collage holds two readings at once: an abstraction, and a memory just out of reach.\n\nThe title comes last, pulled from years of notes and half-written poems, so that even the words are found.",
+    statement: "Jack Samels is an American artist based in Minneapolis whose gestural paper collages reconfigure found imagery into abstract compositions. Working by hand and without preparatory drawings, Samels cuts printed material into fragments of color and texture, layering wood, clay, skin and pigment into what he calls optical puzzles: works that first read as pure abstraction, then slowly reveal their sources. Balancing clarity and confusion, his collages explore the instability of recognition and the vague shape of memory. His work has been featured in Harper’s Magazine, WePresent and The Steidz, and exhibited in Amsterdam, Berlin and New York.",
     // Site-wide note about availability (not per piece).
     inquire: { label: "Inquire about available works", href: "mailto:jacksamels@gmail.com?subject=Available%20works" },
     // Exhibitions and press, newest first: [year, entry, optional link]. Dead links were removed in Dec 2026. *Title* is set in italics.
