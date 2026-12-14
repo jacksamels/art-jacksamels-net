@@ -186,11 +186,12 @@ html .bar, html .intro, html #overview, html #index, html .foot { transition: tr
 #about .ab-inq a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 #about .ab-gap { margin-top: 22px; }
 #about .ab-press { grid-column: 1 / -1; margin-top: 6px; }
-#about-press { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 24px; }
-#about-press .pr { display: grid; grid-template-columns: 1.3fr 1fr .8fr; gap: 10px; padding: 3px 0; border-top: 1px solid color-mix(in srgb, var(--rule) 50%, transparent); }
-#about-press .pr span:not(:first-child) { color: var(--muted); }
+#about .ab-press { grid-column: 1 / 3; }
+#about-press .cv { display: grid; grid-template-columns: 64px 1fr; gap: 12px; margin-bottom: 6px; }
+#about-press .cv span:first-child { color: var(--muted); }
 .foot .foot-right { display: flex; gap: 16px; }
 @media (max-width: 760px) {
-  #about-press { grid-template-columns: 1fr; }
+  #about .ab-press { grid-column: 1 / -1; }
   .foot { flex-direction: column; }
 }
+#about-press a { text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--muted); }

@@ -78,17 +78,13 @@ window.SITE = {
     statement: "I think of collage as painting with found ink. Instead of starting from a blank canvas, I start with images that already exist and recycle them into a new context, to create a glitch effect, a scrambled signal, a tear in reality. I cut quickly and by feel, and the gesture of cutting arranges the pieces into visual poems. I found freedom in the limitations of paper and glue.",
     // Site-wide note about availability (not per piece).
     inquire: { label: "Inquire about available works", href: "mailto:jacksamels@gmail.com?subject=Available%20works" },
+    // Selected press, newest first: [year, entry, optional link]. Undated online features are listed after.
     press: [
-      ["Format", "Spotlight", "February 2018"],
-      ["Harper's Magazine", "Print, p. 17", "August 2017"],
-      ["WePresent by WeTransfer", "Feature", "August 2018"],
-      ["NOICE", "Feature", ""],
-      ["Young-Space", "Interview", ""],
-      ["The Steidz Magazine", "Online feature", ""],
-      ["Toombes", "Feature", ""],
-      ["For-Example", "Feature", ""],
-      ["Uncommon Tendency", "Feature", ""]
+      ["2018", "WePresent by WeTransfer, \u201cGestural paper collages that form a \u2018tear in reality\u2019,\u201d words by Alix-Rose Cowie, August 2018", "https://wepresent.wetransfer.com/stories/jack-samels-on-shape-color-and-collage"],
+      ["2018", "Format, Spotlight, February 2018"],
+      ["2017", "Harper\u2019s Magazine, art feature, p. 17, August 2017 (print)"]
     ],
+    pressOnline: ["NOICE, feature", "Young-Space, interview", "The Steidz Magazine, feature", "Toombes, feature", "For-Example, feature", "Uncommon Tendency, feature"],
     images: ["img/collection-iv/01.jpg", "img/collection-v/01.jpg"]
   }
 };
