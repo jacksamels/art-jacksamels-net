@@ -161,9 +161,8 @@
   $("#about-statement").textContent = A.statement || "";
   const link = (x) => x ? `<a href="${x.href}">${esc(x.label)}</a>` : "";
   $("#about-inquire").innerHTML = link(A.inquire);
-  $("#about-mail").innerHTML = link(A.mailing);
   $("#about-press").innerHTML = (A.press || []).map(([pub, what, when]) => `<div class="pr"><span>${esc(pub)}</span><span>${esc(what)}</span><span>${esc(when)}</span></div>`).join("");
-  [["#foot-inquire", A.inquire], ["#foot-mail", A.mailing]].forEach(([id, x]) => { const a = $(id); if (x) { a.href = x.href; a.textContent = x.label; } else a.remove(); });
+  [["#foot-inquire", A.inquire]].forEach(([id, x]) => { const a = $(id); if (x) { a.href = x.href; a.textContent = x.label; } else a.remove(); });
   $("#about-copy").textContent = `© ${new Date().getFullYear()} ${S.name}`;
   // The panel drops in from the top and pushes the whole page down by its height.
   const aboutEl = $("#about");

@@ -78,8 +78,6 @@ window.SITE = {
     statement: "I think of collage as painting with found ink. Instead of starting from a blank canvas, I start with images that already exist and recycle them into a new context, to create a glitch effect, a scrambled signal, a tear in reality. I cut quickly and by feel, and the gesture of cutting arranges the pieces into visual poems. I found freedom in the limitations of paper and glue.",
     // Site-wide note about availability (not per piece).
     inquire: { label: "Inquire about available works", href: "mailto:jacksamels@gmail.com?subject=Available%20works" },
-    // Mailing list: a mailto for now, until a service is picked.
-    mailing: { label: "Join the mailing list", href: "mailto:jacksamels@gmail.com?subject=Add%20me%20to%20the%20mailing%20list" },
     press: [
       ["Format", "Spotlight", "February 2018"],
       ["Harper's Magazine", "Print, p. 17", "August 2017"],

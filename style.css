@@ -180,10 +180,10 @@ html #about { transition: transform .7s cubic-bezier(.7, 0, .2, 1), visibility 0
 html body.about-open #about { transform: none; visibility: visible; transition: transform .7s cubic-bezier(.7, 0, .2, 1), visibility 0s, background-color .6s ease; }
 html .bar, html .intro, html #overview, html #index, html .foot { transition: transform .7s cubic-bezier(.7, 0, .2, 1), background-color .6s ease; }
 
-/* About: statement, availability, mailing list, press */
+/* About: statement, availability, press */
 #about .ab-stmt { margin-top: 12px; color: var(--muted); }
 #about .ab-inq { margin-top: 12px; }
-#about .ab-inq a, #about #about-mail a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+#about .ab-inq a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 #about .ab-gap { margin-top: 22px; }
 #about .ab-press { grid-column: 1 / -1; margin-top: 6px; }
 #about-press { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 24px; }
